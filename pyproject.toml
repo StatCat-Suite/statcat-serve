@@ -25,9 +25,9 @@ dependencies = [
     # dependents. Each suite dependency is capped below its next minor, and
     # the PR that adopts a new minor raises the cap
     # (https://statcat-suite.github.io/conventions/#dependencies).
-    "sdmxlib>=0.88,<0.89",
-    "sdmxlib-rest>=0.10.3,<0.11",
-    "statcatlib>=0.18,<0.19",
+    "sdmxlib>=0.96.1,<0.97",
+    "sdmxlib-rest>=0.12,<0.13",
+    "statcatlib>=0.23,<0.24",
 ]
 
 [project.urls]

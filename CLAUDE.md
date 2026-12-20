@@ -176,15 +176,16 @@ warning with `pytest.warns(match=...)`.
 so a fresh clone must run `just hooks-install` before its first push. Bypass
 with `git push --no-verify`, sparingly, and say why.
 
-`just ci` ends with `docs-build`, which is `mkdocs build --strict`: it fails
-on broken links and pages missing from the nav.
+`just ci` ends with `docs-build`, which is `zensical build --strict`: it
+fails on a link to a missing page or anchor. The suite block's `validation:`
+setting makes a missing anchor a warning, and `--strict` fails on warnings.
 
 ### The docs site
 
-`mkdocs.yml` carries the StatCat Suite block between its "Suite configuration"
-markers, copied from the hub's `docs/sites.md`. The hub also serves the
-stylesheet and favicon the block names by URL. Change the block in the hub
-first, then here; never only here.
+Zensical builds the site from `mkdocs.yml`, which carries the StatCat Suite
+block between its "Suite configuration" markers, copied from the hub's
+`docs/sites.md`. The hub also serves the stylesheet and favicon the block
+names by URL. Change the block in the hub first, then here; never only here.
 
 The repository is public. `.github/workflows/docs.yml` (statcatlib's is the
 model) runs `just docs-build` and deploys the site to

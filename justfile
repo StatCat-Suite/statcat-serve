@@ -109,16 +109,16 @@ ci: check test docs-build
 
 # ── Docs ──────────────────────────────────────────────────────────────────────
 
-# Serve MkDocs dev server (hot-reload)
+# Serve the docs site with Zensical's dev server (hot-reload)
 [group('docs')]
 docs:
-    uv run mkdocs serve
+    uv run zensical serve
 
-# Build static MkDocs site. --strict so broken links and pages missing from
-# the nav fail the build.
+# Build the static docs site with Zensical, from mkdocs.yml. --strict turns
+# warnings into errors, so a link to a missing page or anchor fails the build.
 [group('docs')]
 docs-build:
-    uv run mkdocs build --strict
+    uv run zensical build --strict
 
 # ── Release ───────────────────────────────────────────────────────────────────
 

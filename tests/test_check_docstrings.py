@@ -14,18 +14,13 @@ stream.
 
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 import pytest
 
+from tools import check_docstrings
+
 ROOT = Path(__file__).resolve().parent.parent
-_TOOL = ROOT / "tools" / "check_docstrings.py"
-_spec = importlib.util.spec_from_file_location("check_docstrings", _TOOL)
-assert _spec is not None
-assert _spec.loader is not None
-check_docstrings = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(check_docstrings)
 
 pytestmark = pytest.mark.unit
 

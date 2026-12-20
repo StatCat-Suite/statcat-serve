@@ -12,19 +12,14 @@ banned phrase in this file would be a finding in it.
 
 from __future__ import annotations
 
-import importlib.util
 import re
 from pathlib import Path
 
 import pytest
 
+from tools import check_prose
+
 ROOT = Path(__file__).resolve().parent.parent
-_TOOL = ROOT / "tools" / "check_prose.py"
-_spec = importlib.util.spec_from_file_location("check_prose", _TOOL)
-assert _spec is not None
-assert _spec.loader is not None
-check_prose = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(check_prose)
 
 pytestmark = pytest.mark.unit
 

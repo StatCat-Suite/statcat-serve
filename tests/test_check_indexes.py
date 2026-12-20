@@ -20,24 +20,14 @@ committing it to `pyproject.toml` would, and the allow-list design means a
 made-up host exercises the identical code path.
 """
 
-import importlib.util
-import sys
 from pathlib import Path
 
 import pytest
 
+from tools import check_indexes
+
 ROOT = Path(__file__).resolve().parent.parent
 
-_TOOL = ROOT / "tools" / "check_indexes.py"
-_spec = importlib.util.spec_from_file_location("check_indexes", _TOOL)
-assert _spec is not None
-assert _spec.loader is not None
-check_indexes = importlib.util.module_from_spec(_spec)
-# Registered before exec: `@dataclass` resolves annotations through
-# `sys.modules[cls.__module__]`, which is None for a module loaded by path
-# alone — collection fails with a bare AttributeError out of dataclasses.
-sys.modules["check_indexes"] = check_indexes
-_spec.loader.exec_module(check_indexes)
 scan_text, survey = check_indexes.scan_text, check_indexes.survey
 is_public, structural_findings = check_indexes.is_public, check_indexes.structural_findings
 SELF_EXEMPT = check_indexes.SELF_EXEMPT

@@ -182,10 +182,10 @@ setting makes a missing anchor a warning, and `--strict` fails on warnings.
 
 ### The docs site
 
-Zensical builds the site from `mkdocs.yml`, which carries the StatCat Suite block between its "Suite configuration"
-markers, copied from the hub's `docs/sites.md`. The hub also serves the
-stylesheet and favicon the block names by URL. Change the block in the hub
-first, then here; never only here.
+Zensical builds the site from `mkdocs.yml`, which carries the StatCat Suite
+block between its "Suite configuration" markers, copied from the hub's
+`docs/sites.md`. The hub also serves the stylesheet and favicon the block
+names by URL. Change the block in the hub first, then here; never only here.
 
 The repository is public. `.github/workflows/docs.yml` (statcatlib's is the
 model) runs `just docs-build` and deploys the site to

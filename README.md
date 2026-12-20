@@ -77,7 +77,7 @@ when Phase 6 writes their first tests.
 The repository is public. `.github/workflows/docs.yml` deploys the docs site to
 <https://statcat-suite.github.io/statcat-serve/> on each push to `main` that
 changes the site's sources. `just ci` builds the same site with
-`mkdocs build --strict`.
+`zensical build --strict`.
 
 `uv.lock` is not committed: consumers resolve against `pyproject.toml`, and a
 lockfile would record whichever index resolved it. `just check-indexes` fails

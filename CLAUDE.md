@@ -132,8 +132,8 @@ stating it.
 - **Docstrings**: plain Google style, checked by `just check-docstrings`.
 - **Suite dependencies**: every suite library is pre-1.0, so a minor bump may
   break. `pyproject.toml` caps each suite dependency below its next minor
-  (`sdmxlib>=0.107.0,<0.108`, `sdmxlib-rest>=0.16,<0.17`,
-  `statcatlib>=0.28,<0.29`), and the PR that adopts a new minor raises the cap.
+  (`sdmxlib>=0.108.0,<0.109`, `sdmxlib-rest>=0.17,<0.18`,
+  `statcatlib>=0.29,<0.30`), and the PR that adopts a new minor raises the cap.
 - **Testing**: `pytest`
 - the `ruff.toml` file will NEVER be changed to fix a linting error. If a fix can't be made ask the user to change it.
 - `ruff.toml` and `pyrefly.toml` are copied from statcatlib. The owner signs
